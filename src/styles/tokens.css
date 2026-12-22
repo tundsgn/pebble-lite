@@ -1,0 +1,149 @@
+/* ============================================================
+   Pebble design tokens — see docs/DESIGN_SYSTEM.md
+   Tier 1 (ref) → Tier 2 (system, --pb-*) → Tier 3 (component)
+   ============================================================ */
+
+/* ---------- Tier 1: reference palette ---------- */
+:root {
+  --pb-ref-sand-99: #f6f5f2;
+  --pb-ref-sand-96: #f3f2ef;
+  --pb-ref-sand-93: #eceae6;
+  --pb-ref-sand-91: #e7e5e0;
+  --pb-ref-sand-89: #e4e2dd;
+  --pb-ref-ink-10: #1f2125;
+  --pb-ref-ink-12: #202227;
+  --pb-ref-ink-14: #24272c;
+  --pb-ref-ink-17: #2a2d33;
+  --pb-ref-ink-20: #26282e;
+
+  --pb-ref-ink-ink: #16171a; --pb-ref-ink-ink-hi: #2e3035; --pb-ref-paper: #f4f3f0;
+  --pb-ref-navy-20: #1e2940; --pb-ref-navy-30: #2c3a58; --pb-ref-navy-90: #e6e1d6;
+  --pb-ref-plum-20: #3f2752; --pb-ref-plum-30: #573a6e; --pb-ref-plum-90: #ead9f2;
+  --pb-ref-sage-20: #243d31; --pb-ref-sage-30: #355745; --pb-ref-sage-90: #d5eadc;
+  --pb-ref-clay-20: #5c2b1c; --pb-ref-clay-30: #7a3d29; --pb-ref-clay-90: #f2dccd;
+}
+
+/* ---------- Tier 2: system roles (light) ---------- */
+:root {
+  --pb-bg: var(--pb-ref-sand-91);
+  --pb-surface: var(--pb-ref-sand-93);
+  --pb-surface-hi: var(--pb-ref-sand-96);
+  --pb-well: var(--pb-ref-sand-89);
+  --pb-line: rgba(60, 55, 45, 0.1);
+  --pb-outline: rgba(60, 55, 45, 0.28);
+
+  --pb-text: #22242a;
+  --pb-text-2: #50525a;
+  --pb-muted: #5f6066;
+
+  --pb-primary: var(--pb-ref-ink-ink);
+  --pb-primary-hi: var(--pb-ref-ink-ink-hi);
+  --pb-on-primary: var(--pb-ref-paper);
+  --pb-accent: #3b3d43;
+  --pb-focus: #16171a;
+
+  /* Status colours are text-safe (≥ 4.5:1 on every light surface) */
+  --pb-success: #17663f;
+  --pb-warning: #8f4f0e;
+  --pb-danger: #a5302a;
+  --pb-info: #275a9c;
+  --pb-teal: #155f63;
+
+  --pb-shade: rgba(158, 152, 140, 0.55);
+  --pb-glow: rgba(255, 255, 255, 0.92);
+
+  --pb-raise-xs: 2px 2px 4px var(--pb-shade), -2px -2px 4px var(--pb-glow);
+  --pb-raise-sm: 4px 4px 8px var(--pb-shade), -4px -4px 8px var(--pb-glow);
+  --pb-raise: 8px 8px 18px var(--pb-shade), -8px -8px 18px var(--pb-glow);
+  --pb-inset-sm: inset 2px 2px 4px var(--pb-shade), inset -2px -2px 4px var(--pb-glow);
+  --pb-inset: inset 4px 4px 10px var(--pb-shade), inset -4px -4px 10px var(--pb-glow);
+  --pb-overlay-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.28);
+
+  /* Spacing — 8px grid, 4px half-steps. Only even numbers anywhere. */
+  --pb-space-1: 4px;  --pb-space-2: 8px;  --pb-space-3: 12px; --pb-space-4: 16px; --pb-space-5: 20px;
+  --pb-space-6: 24px; --pb-space-7: 28px; --pb-space-8: 32px; --pb-space-9: 36px; --pb-space-10: 40px;
+
+  /* Shape */
+  --pb-r-xs: 8px; --pb-r-sm: 12px; --pb-r-md: 16px; --pb-r-lg: 24px; --pb-r-xl: 32px; --pb-r-pill: 1000px;
+
+  /* Type roles */
+  --pb-font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pb-fs-xs: 12px; --pb-fs-sm: 14px; --pb-fs-md: 14px; --pb-fs-lg: 16px; --pb-fs-xl: 24px; --pb-fs-2xl: 28px;
+
+  /* Motion */
+  --pb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pb-dur: 180ms;
+
+  /* Tier 3: component knobs (density) */
+  --pb-control-h: 36px;
+  --pb-control-h-sm: 28px;
+  --pb-cell-py: 12px;
+  --pb-card-p: 20px;
+  --pb-gap: 24px;
+
+  /* Glow (from the 7T portfolio): one colour, soft drifting blobs + mesh hero cards */
+  --pb-blob: #3f6b4a;
+  --pb-blob-o: 0.2;
+  --pb-blob-ink: color-mix(in oklab, var(--pb-blob) 78%, #000);
+
+  color-scheme: light;
+}
+
+/* ---------- Dark ---------- */
+[data-theme='dark'] {
+  --pb-bg: var(--pb-ref-ink-10);
+  --pb-surface: var(--pb-ref-ink-14);
+  --pb-surface-hi: var(--pb-ref-ink-17);
+  --pb-well: var(--pb-ref-ink-12);
+  --pb-line: rgba(255, 255, 255, 0.07);
+  --pb-outline: rgba(255, 255, 255, 0.24);
+
+  --pb-text: #ecebe7;
+  --pb-text-2: #bab9b5;
+  --pb-muted: #9c9da3;
+
+  --pb-primary: var(--pb-ref-paper);
+  --pb-primary-hi: #ffffff;
+  --pb-on-primary: var(--pb-ref-ink-ink);
+  --pb-accent: #c9c8c4;
+  --pb-focus: #f4f3f0;
+
+  --pb-success: #4cc28c;
+  --pb-warning: #eda65a;
+  --pb-danger: #ef8a84;
+  --pb-info: #7daeee;
+  --pb-teal: #5fc4c9;
+
+  --pb-shade: rgba(0, 0, 0, 0.55);
+  --pb-glow: rgba(255, 255, 255, 0.045);
+  --pb-overlay-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  --pb-blob-o: 0.14;
+  --pb-blob-ink: color-mix(in oklab, var(--pb-blob) 62%, #fff);
+
+  color-scheme: dark;
+}
+
+/* ---------- Accent presets (Ink = default black & white) ---------- */
+[data-accent='navy'] { --pb-primary: var(--pb-ref-navy-20); --pb-primary-hi: var(--pb-ref-navy-30); --pb-on-primary: #f4f3ef; --pb-accent: #5546b8; --pb-focus: #4f5fd6; }
+[data-theme='dark'][data-accent='navy'] { --pb-primary: var(--pb-ref-navy-90); --pb-primary-hi: #f3efe6; --pb-on-primary: #1e2128; --pb-accent: #a99df2; --pb-focus: #9aa6ff; }
+[data-accent='plum'] { --pb-primary: var(--pb-ref-plum-20); --pb-primary-hi: var(--pb-ref-plum-30); --pb-accent: #7a3f9a; --pb-focus: #8a4fb0; }
+[data-accent='sage'] { --pb-primary: var(--pb-ref-sage-20); --pb-primary-hi: var(--pb-ref-sage-30); --pb-accent: #2f6b4d; --pb-focus: #2f7d57; }
+[data-accent='clay'] { --pb-primary: var(--pb-ref-clay-20); --pb-primary-hi: var(--pb-ref-clay-30); --pb-accent: #9a4527; --pb-focus: #b2552f; }
+[data-theme='dark'][data-accent='plum'] { --pb-primary: var(--pb-ref-plum-90); --pb-primary-hi: #f5ecf9; --pb-accent: #d2a8ea; --pb-focus: #d2a8ea; }
+[data-theme='dark'][data-accent='sage'] { --pb-primary: var(--pb-ref-sage-90); --pb-primary-hi: #e8f4ec; --pb-accent: #8fd0aa; --pb-focus: #8fd0aa; }
+[data-theme='dark'][data-accent='clay'] { --pb-primary: var(--pb-ref-clay-90); --pb-primary-hi: #f8ebe2; --pb-accent: #f0a888; --pb-focus: #f0a888; }
+
+/* ---------- Density ---------- */
+[data-density='compact'] {
+  --pb-control-h: 32px;
+  --pb-control-h-sm: 24px;
+  --pb-cell-py: 8px;
+  --pb-card-p: 16px;
+  --pb-gap: 16px;
+}
+
+/* ---------- User preferences ---------- */
+@media (prefers-contrast: more) {
+  :root { --pb-muted: #45464c; --pb-text-2: #3a3c42; --pb-line: rgba(60, 55, 45, 0.3); }
+  [data-theme='dark'] { --pb-muted: #c4c5ca; --pb-text-2: #d6d5d1; --pb-line: rgba(255, 255, 255, 0.3); }
+}
